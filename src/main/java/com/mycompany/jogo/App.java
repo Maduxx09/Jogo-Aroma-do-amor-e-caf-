@@ -10,9 +10,6 @@ import java.io.IOException;
 import java.net.URL;
 import static javafx.application.Application.launch;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
 
     private static Scene scene;
@@ -21,11 +18,11 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("menuPrincipal"), 1280, 720);
 
-        URL css = getClass().getResource("style.css");
+        URL css = App.class.getResource("style.css");
         if (css != null) {
             scene.getStylesheets().add(css.toExternalForm());
         } else {
-            System.err.println("Aviso: style.css não encontrado.");
+            System.err.println("Aviso: style.css nao encontrado.");
         }
 
         stage.setScene(scene);
@@ -40,12 +37,12 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        URL resource = App.class.getResource(fxml + ".fxml");
-        if (resource == null) {
-            throw new IOException("Não foi possível localizar o arquivo FXML: " + fxml + ".fxml");
+        URL url = App.class.getResource(fxml + ".fxml");
+        if (url == null) {
+            throw new IOException("FXML nao encontrado: " + fxml + ".fxml");
         }
-        FXMLLoader fxmlLoader = new FXMLLoader(resource);
-        return fxmlLoader.load();
+        FXMLLoader loader = new FXMLLoader(url);
+        return loader.load();
     }
 
     public static void main(String[] args) {
