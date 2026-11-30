@@ -20,26 +20,21 @@
         <Insets top="50" right="50" bottom="25" left="70" />
     </padding>
 
-    <!-- TÍTULO (imagem) no canto superior esquerdo -->
     <ImageView fx:id="titulo"
                preserveRatio="true"
                fitWidth="420"
                smooth="true" 
                styleClass="btn-titulo" />
 
-    <!-- pequeno espaço depois do título -->
     <VBox minHeight="18" maxHeight="18" />
 
-    <!-- SUBTÍTULO -->
     <Label text="Uma história sobre escolhas e consequências"
            styleClass="subtitulo">
        
     </Label>
 
-    <!-- ESPAÇO MAIOR entre subtítulo e botões (não fica colado) -->
     <VBox minHeight="55" maxHeight="55" />
 
-    <!-- BOTÕES alinhados à esquerda -->
     <VBox spacing="14" alignment="TOP_LEFT">
         <Button text="Jogar" fx:id="btnJogar" onAction="#irParaGameplay"
                 prefWidth="220" prefHeight="42" styleClass="btn-menu" />
