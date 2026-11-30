@@ -1,10 +1,10 @@
 package com.mycompany.jogo.controller;
 
+import com.mycompany.jogo.App;
 import java.io.IOException;
 import java.io.InputStream;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import com.mycompany.jogo.App;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Font;
@@ -19,34 +19,39 @@ public class PrimaryController {
 
     @FXML
     private void initialize() {
-        
-        Font.loadFont(
-        getClass().getResourceAsStream("/com/mycompany/jogo/GrapeSoda.ttf"),
-        20
-        );
-        InputStream streamNormal = getClass().getResourceAsStream("/com/mycompany/jogo/titulo.png");
-        InputStream streamHover = getClass().getResourceAsStream("/com/mycompany/jogo/titulo2.png");
+        try (InputStream fonte = getClass().getResourceAsStream("/com/mycompany/jogo/GrapeSoda.ttf")) {
+            if (fonte != null) {
+                Font.loadFont(fonte, 20);
+            }
+        } catch (IOException e) {
+            System.err.println("Aviso: nao foi possivel carregar a fonte GrapeSoda.");
+        }
 
-        if (streamNormal != null) {
-            normal = new Image(streamNormal);
+        normal = carregarImagem("/com/mycompany/jogo/titulo.png");
+        hover = carregarImagem("/com/mycompany/jogo/titulo2.png");
+
+        if (normal != null) {
             titulo.setImage(normal);
         }
-        if (streamHover != null) {
-            hover = new Image(streamHover);
-        }
-
-        // efeito hover só se as duas imagens existirem
         if (normal != null && hover != null) {
             titulo.setOnMouseEntered(e -> titulo.setImage(hover));
             titulo.setOnMouseExited(e -> titulo.setImage(normal));
         }
 
-        // tamanho responsivo (não deixa a imagem gigante nem colada)
+        // tamanho responsivo do titulo
         titulo.sceneProperty().addListener((obs, old, scene) -> {
             if (scene != null) {
                 titulo.fitWidthProperty().bind(scene.widthProperty().multiply(0.38));
             }
         });
+    }
+
+    private Image carregarImagem(String caminho) {
+        try (InputStream in = getClass().getResourceAsStream(caminho)) {
+            return in != null ? new Image(in) : null;
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     @FXML
@@ -55,21 +60,13 @@ public class PrimaryController {
     }
 
     @FXML
-    private void irParaRanking() {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setTitle("Ranking");
-        a.setHeaderText(null);
-        a.setContentText("Em desenvolvimento.");
-        a.showAndWait();
+    private void irParaRanking() throws IOException {
+        App.setRoot("ranking");
     }
 
     @FXML
-    private void irParaUpgrades() {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setTitle("Upgrades");
-        a.setHeaderText(null);
-        a.setContentText("Em desenvolvimento.");
-        a.showAndWait();
+    private void irParaUpgrades() throws IOException {
+        App.setRoot("upgrades");
     }
 
     @FXML
@@ -79,6 +76,6 @@ public class PrimaryController {
 
     @FXML
     private void encerrar() {
-        javafx.application.Platform.exit();
+        Platform.exit();
     }
 }
