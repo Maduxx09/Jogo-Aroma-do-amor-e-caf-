@@ -4,8 +4,11 @@ module com.mycompany.jogo {
     requires java.sql;
 
     opens com.mycompany.jogo to javafx.fxml;
-    exports com.mycompany.jogo;
-    
     opens com.mycompany.jogo.controller to javafx.fxml;
+    opens com.mycompany.jogo.model to javafx.base, javafx.fxml;
+
+    exports com.mycompany.jogo;
     exports com.mycompany.jogo.controller;
+    exports com.mycompany.jogo.model;
+    exports com.mycompany.jogo.util;
 }
