@@ -1,4 +1,4 @@
-@font-face{
+@font-face {
     font-family: 'GrapeSoda';
     src: url('GrapeSoda.ttf');
 }
@@ -19,16 +19,15 @@
     -fx-text-fill: #f4a460;
     -fx-border-color: #f4a460;
 }
+
 .btn-menu:pressed {
     -fx-text-fill: #d2691e;
     -fx-scale-x: 0.98;
     -fx-scale-y: 0.98;
 }
+
 .subtitulo {
     -fx-font-family: 'GrapeSoda';
     -fx-font-size: 41px;
     -fx-text-fill: #d4c5a9;
-}
-.button{
-    -fx-font-size: 30px;
 }
