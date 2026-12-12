@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de consulta das receitas (fora do jogo). Lógica: ReceitasController. -->
+<VBox alignment="CENTER" spacing="16.0" styleClass="tela-marrom"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.jogo.controller.ReceitasController"
+      prefWidth="800" prefHeight="600">
+
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40" />
+    </padding>
+
+    <Label text="☕ Como fazer as bebidas" styleClass="titulo-tela, titulo-claro" />
+
+    <Label text="Selecione uma bebida para ver os ingredientes" styleClass="texto-sub" />
+
+    <ListView fx:id="listaReceitas" prefHeight="320" prefWidth="500" />
+
+    <Label fx:id="lblDetalhe" text="Clique em uma bebida acima"
+           styleClass="texto-detalhe" wrapText="true" maxWidth="500" />
+
+    <Button text="Voltar ao Menu" onAction="#voltar" styleClass="btn-acao, btn-grande, btn-laranja" />
+</VBox>

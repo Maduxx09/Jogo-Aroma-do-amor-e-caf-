@@ -1,5 +1,6 @@
 package com.mycompany.jogo.model;
 
+/** Modelo de um upgrade (nome, descrição e custo). Reservado para melhorias futuras; ainda não usado. */
 public class Upgrade {
     private int id;
     private String nome;

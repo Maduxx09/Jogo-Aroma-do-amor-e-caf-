@@ -1,28 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="14.0"
-      style="-fx-background-color: #3E2723;"
+<!-- Janela de estoque (abre por cima do gameplay). Como é outra janela, carrega o style.css aqui. -->
+<VBox alignment="CENTER" spacing="14.0" styleClass="tela-marrom"
       xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.mycompany.jogo.controller.InventarioController"
-      prefWidth="400" prefHeight="450">
+      prefWidth="420" prefHeight="480">
+
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
 
     <padding>
         <Insets top="20" right="20" bottom="20" left="20" />
     </padding>
 
-    <Label text="Inventário"
-           style="-fx-font-size: 22px; -fx-text-fill: #FFCC80; -fx-font-weight: bold;" />
+    <Label text="📦 Estoque de Ingredientes" styleClass="titulo-tela, titulo-pequeno, titulo-claro" />
 
-    <ListView fx:id="listaItens" prefHeight="280" prefWidth="320" />
+    <Label text="Selecione um item e adicione ao pedido atual" styleClass="texto-sub" />
 
-    <Button text="Fechar" onAction="#fechar"
-            prefWidth="120"
-            style="-fx-background-color: #8D6E63; -fx-text-fill: white;" />
+    <ListView fx:id="listaItens" prefHeight="260" prefWidth="340" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Adicionar ao Pedido" onAction="#adicionarAoPedido" styleClass="btn-acao, btn-laranja" />
+        <Button text="Fechar" onAction="#fechar" styleClass="btn-acao, btn-marrom" />
+    </HBox>
 </VBox>

@@ -1,60 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" spacing="18.0"
-      style="-fx-background-color: #FDF2E9;"
-      xmlns="http://javafx.com/javafx/8"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.mycompany.jogo.controller.GameplayController"
-      prefWidth="900" prefHeight="600">
+<!-- Tela principal do jogo. Visual: style.css (seção 6 e 7). Lógica: GameplayController. -->
+<StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.jogo.controller.GameplayController"
+           prefWidth="1100" prefHeight="700">
 
-    <padding>
-        <Insets top="25" right="30" bottom="25" left="30" />
-    </padding>
+    <!-- FUNDO: CENÁRIO DA CAFETERIA -->
+    <ImageView fx:id="imgCenario" fitWidth="1100" fitHeight="700" preserveRatio="false"
+               styleClass="cenario-img" />
 
-    <!-- barra de status -->
-    <HBox alignment="CENTER" spacing="40.0"
-          style="-fx-background-color: #6E2C00; -fx-padding: 12; -fx-background-radius: 8;">
-        <Label fx:id="dias" text="Dia: 1"
-               style="-fx-font-size: 18px; -fx-text-fill: white; -fx-font-weight: bold;" />
-        <Label fx:id="moedin" text="Moedas: 0"
-               style="-fx-font-size: 18px; -fx-text-fill: #F39C12; -fx-font-weight: bold;" />
-        <Label fx:id="lblCliente" text="Clientes atendidos: 0"
-               style="-fx-font-size: 16px; -fx-text-fill: #D5DBDB;" />
-    </HBox>
+    <!-- TUDO POR CIMA DO FUNDO -->
+    <BorderPane styleClass="transparente">
 
-    <Label text="☕  Aroma de Amor e Café  ☕"
-           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #6E2C00;" />
+        <!-- BARRA DE STATUS NO TOPO -->
+        <top>
+            <HBox alignment="CENTER" spacing="25" styleClass="status-bar">
+                <Label fx:id="lblDia" text="Dia: 1" styleClass="status-dia" />
+                <Label fx:id="lblMoedas" text="Moedas: 150" styleClass="money-label" />
+                <Label fx:id="lblClientes" text="Clientes: 0" styleClass="status-clientes" />
+                <Label fx:id="lblTempo" text="Tempo: 30s" styleClass="status-tempo" />
+            </HBox>
+        </top>
 
-    <!-- área do cenário / pedido -->
-    <VBox alignment="CENTER" spacing="12"
-          style="-fx-background-color: #E8D5B7; -fx-padding: 30; -fx-background-radius: 12;"
-          prefHeight="220">
-        <Label fx:id="lblPedido" text="Um cliente chegou e pediu um café..."
-               style="-fx-font-size: 18px; -fx-text-fill: #4A3728;" />
-        <Label fx:id="lblStatus" text="Aguardando preparo"
-               style="-fx-font-size: 14px; -fx-text-fill: #7F8C8D;" />
+        <!-- CENTRO: CLIENTE + PAINEL DO PEDIDO -->
+        <center>
+            <HBox spacing="30" alignment="CENTER" styleClass="centro-gameplay">
+                <VBox alignment="CENTER" spacing="8">
+                    <ImageView fx:id="imgCliente" fitWidth="200" fitHeight="280" preserveRatio="true" />
+                    <Label text="Cliente" styleClass="legenda-cliente" />
+                </VBox>
+
+                <VBox spacing="12" prefWidth="480" styleClass="painel-pedido">
+
+                    <Label text="☕ Pedido do Cliente" styleClass="title-label" />
+
+                    <Label fx:id="lblPedido" text="Cliente pediu: Expresso"
+                           styleClass="pedido-nome" wrapText="true" />
+
+                    <Label fx:id="lblReceita" text="Ingredientes necessários: Café x1"
+                           styleClass="pedido-receita" wrapText="true" />
+
+                    <Label fx:id="lblStatus" text="Selecione os ingredientes abaixo"
+                           styleClass="pedido-status" />
+
+                    <ProgressBar fx:id="progressTempo" prefWidth="400" progress="1.0"
+                                 styleClass="barra-tempo" />
+
+                    <Label text="Seus ingredientes (clique para adicionar):" styleClass="pedido-dica" />
+
+                    <FlowPane fx:id="paneIngredientes" hgap="8" vgap="8" prefWrapLength="420" />
+
+                    <Label fx:id="lblSelecao" text="Selecionados: nenhum" styleClass="pedido-selecao" />
+
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="Limpar Seleção" onAction="#limparSelecao" styleClass="action-btn-secondary" />
+                        <Button text="Servir Pedido" onAction="#servirPedido" styleClass="action-btn" />
+                    </HBox>
+                </VBox>
+            </HBox>
+        </center>
+
+        <!-- BOTÕES DE BAIXO -->
+        <bottom>
+            <HBox alignment="CENTER" spacing="12" styleClass="barra-inferior">
+                <Button text="Inventário" onAction="#abrirInventario" styleClass="action-btn-secondary" />
+                <Button text="Ir à Loja" onAction="#irParaLoja" styleClass="action-btn-secondary" />
+                <Button text="Finalizar Dia" onAction="#finalizarDia" styleClass="action-btn" />
+                <Button text="Menu" onAction="#voltar" styleClass="action-btn-secondary" />
+            </HBox>
+        </bottom>
+    </BorderPane>
+
+    <!-- BOTÃO NO CANTO SUPERIOR DIREITO PARA ABRIR RECEITAS -->
+    <Button text="📖 Receitas" onAction="#toggleReceitas" styleClass="btn-receitas"
+            StackPane.alignment="TOP_RIGHT" />
+
+    <!-- PAINEL DE RECEITAS (começa invisível) -->
+    <VBox fx:id="painelReceitas" visible="false" managed="false"
+          alignment="TOP_CENTER" spacing="10" styleClass="painel-receitas"
+          maxWidth="380" maxHeight="450"
+          StackPane.alignment="TOP_RIGHT">
+
+        <Label text="Como fazer as bebidas" styleClass="receitas-titulo" />
+
+        <ListView fx:id="listaReceitas" prefHeight="220" prefWidth="320" />
+
+        <Label fx:id="lblDetalheReceita" text="Selecione uma bebida"
+               styleClass="receitas-detalhe" wrapText="true" maxWidth="320" />
+
+        <Button text="Fechar" onAction="#toggleReceitas" styleClass="btn-fechar" />
     </VBox>
-
-    <!-- ações -->
-    <HBox alignment="CENTER" spacing="16">
-        <Button text="Preparar Pedido" onAction="#prepararPedido"
-                prefWidth="180" prefHeight="40"
-                style="-fx-background-color: #E67E22; -fx-text-fill: white; -fx-font-size: 14px;" />
-        <Button text="Inventário" onAction="#abrirInventario"
-                prefWidth="140" prefHeight="40"
-                style="-fx-background-color: #8D6E63; -fx-text-fill: white; -fx-font-size: 14px;" />
-        <Button text="Finalizar Turno" onAction="#finalizarTurno"
-                prefWidth="160" prefHeight="40"
-                style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-size: 14px;" />
-    </HBox>
-
-    <Button text="Voltar ao Menu" onAction="#voltar"
-            prefWidth="160"
-            style="-fx-background-color: #95A5A6; -fx-text-fill: white;" />
-</VBox>
+</StackPane>

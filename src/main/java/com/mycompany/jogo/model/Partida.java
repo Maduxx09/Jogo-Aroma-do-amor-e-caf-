@@ -1,5 +1,6 @@
 package com.mycompany.jogo.model;
 
+/** Modelo de uma partida (moedas, dias e clientes). Reservado para o banco/ranking; ainda não usado. */
 public class Partida {
     private int id;
     private int jogadorId;

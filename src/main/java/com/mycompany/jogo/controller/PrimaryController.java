@@ -9,6 +9,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Font;
 
+/**
+ * Controla o menu principal (menuPrincipal.fxml): carrega a fonte GrapeSoda,
+ * troca a imagem do título ao passar o mouse e leva para as outras telas.
+ */
 public class PrimaryController {
 
     @FXML
@@ -33,10 +37,6 @@ public class PrimaryController {
         if (normal != null) {
             titulo.setImage(normal);
         }
-        if (normal != null && hover != null) {
-            titulo.setOnMouseEntered(e -> titulo.setImage(hover));
-            titulo.setOnMouseExited(e -> titulo.setImage(normal));
-        }
 
         // tamanho responsivo do titulo
         titulo.sceneProperty().addListener((obs, old, scene) -> {
@@ -57,6 +57,11 @@ public class PrimaryController {
     @FXML
     private void irParaGameplay() throws IOException {
         App.setRoot("gameplay");
+    }
+
+    @FXML
+    private void irParaReceitas() throws IOException {
+        App.setRoot("receitas");
     }
 
     @FXML

@@ -1,5 +1,6 @@
 package com.mycompany.jogo.model;
 
+/** Modelo de um jogador (nome e moedas totais). Reservado para o banco/ranking; ainda não usado. */
 public class Jogador {
     private int id;
     private String nome;

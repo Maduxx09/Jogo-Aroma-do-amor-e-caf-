@@ -7,8 +7,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="16.0"
-      style="-fx-background-color: #2C3E50;"
+<!-- Loja de ingredientes (repor estoque com moedas). Lógica: UpgradesController. -->
+<VBox alignment="CENTER" spacing="16.0" styleClass="tela-loja"
       xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.mycompany.jogo.controller.UpgradesController"
@@ -18,24 +18,20 @@
         <Insets top="30" right="40" bottom="30" left="40" />
     </padding>
 
-    <Label text="Upgrades / Loja"
-           style="-fx-font-size: 28px; -fx-text-fill: #F1C40F; -fx-font-weight: bold;" />
+    <Label text="🛒  Loja de Ingredientes" styleClass="titulo-tela, titulo-dourado" />
 
-    <Label fx:id="lblPontos" text="Pontos disponíveis: 0"
-           style="-fx-font-size: 16px; -fx-text-fill: #ECF0F1;" />
+    <Label fx:id="lblDinheiro" text="Moedas disponíveis: 150" styleClass="texto-dinheiro" />
 
-    <ListView fx:id="listaUpgrades" prefHeight="280" prefWidth="500"
-              style="-fx-background-color: #34495E;" />
+    <Label text="Selecione um item e compre para repor o estoque" styleClass="texto-sub" />
 
-    <HBox alignment="CENTER" spacing="20">
-        <Button text="Comprar" onAction="#comprar"
-                prefWidth="140"
-                style="-fx-background-color: #27AE60; -fx-text-fill: white;" />
-        <Button text="Voltar ao Menu" onAction="#voltar"
-                prefWidth="160"
-                style="-fx-background-color: #95A5A6; -fx-text-fill: white;" />
+    <ListView fx:id="listaItens" prefHeight="280" prefWidth="500" />
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button text="Comprar 1" onAction="#comprarUm" styleClass="btn-acao, btn-verde" />
+        <Button text="Comprar 5" onAction="#comprarCinco" styleClass="btn-acao, btn-azul" />
     </HBox>
 
-    <Label text="(esqueleto — lógica de compra vem depois)"
-           style="-fx-font-size: 12px; -fx-text-fill: #7F8C8D;" />
+    <Button text="Voltar ao Jogo" onAction="#voltarJogo" styleClass="btn-acao, btn-grande, btn-laranja" />
+
+    <Button text="Menu Principal" onAction="#voltarMenu" styleClass="btn-acao, btn-cinza" />
 </VBox>

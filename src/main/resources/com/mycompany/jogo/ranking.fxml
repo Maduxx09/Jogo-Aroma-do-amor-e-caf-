@@ -7,8 +7,8 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="16.0"
-      style="-fx-background-color: #1A252F;"
+<!-- Ranking (esqueleto: ainda sem dados). Lógica: RankingController. -->
+<VBox alignment="CENTER" spacing="16.0" styleClass="tela-ranking"
       xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.mycompany.jogo.controller.RankingController"
@@ -18,8 +18,7 @@
         <Insets top="30" right="40" bottom="30" left="40" />
     </padding>
 
-    <Label text="Ranking"
-           style="-fx-font-size: 28px; -fx-text-fill: #3498DB; -fx-font-weight: bold;" />
+    <Label text="Ranking" styleClass="titulo-tela, titulo-azul" />
 
     <TableView fx:id="tabelaRanking" prefHeight="320" prefWidth="600">
         <columns>
@@ -30,10 +29,7 @@
         </columns>
     </TableView>
 
-    <Button text="Voltar ao Menu" onAction="#voltar"
-            prefWidth="160"
-            style="-fx-background-color: #95A5A6; -fx-text-fill: white;" />
+    <Button text="Voltar ao Menu" onAction="#voltar" prefWidth="160" styleClass="btn-acao, btn-cinza" />
 
-    <Label text="(esqueleto — dados virão do banco depois)"
-           style="-fx-font-size: 12px; -fx-text-fill: #7F8C8D;" />
+    <Label text="(esqueleto — dados virão do banco depois)" styleClass="texto-nota" />
 </VBox>
