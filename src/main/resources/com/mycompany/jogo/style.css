@@ -38,11 +38,17 @@
 .subtitulo {
     -fx-font-family: 'GrapeSoda';
     -fx-font-size: 36px;
-    -fx-text-fill: #d4c5a9;
+    -fx-text-fill: #f5e9d0;
 }
 
 /* ---------- 3) FUNDOS DE TELA ---------- */
-.tela-menu      { -fx-background-color: #2C3E50; }
+.tela-menu {
+    -fx-background-color: #2C3E50;   /* aparece se a imagem falhar */
+    -fx-background-image: url('fundo_desfocado.png'), url('sombra_menu.png');
+    -fx-background-size: cover, 100% 100%;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
 .tela-loja      { -fx-background-color: #2C3E50; }
 .tela-marrom    { -fx-background-color: #3E2723; }   /* inventário e receitas */
 .tela-ranking   { -fx-background-color: #1A252F; }
@@ -85,7 +91,13 @@
 .btn-amarelo   { -fx-background-color: #F1C40F; -fx-text-fill: black; }
 
 /* ---------- 6) GAMEPLAY ---------- */
-.cenario-img { -fx-opacity: 0.85; }
+.tela-gameplay {
+    -fx-background-color: #2C3E50;
+    -fx-background-image: url('cenario_cafeteria.png');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
 
 .status-bar {
     -fx-background-color: #4A2C0A;

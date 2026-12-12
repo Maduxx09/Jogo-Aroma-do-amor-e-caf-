@@ -14,11 +14,8 @@
 <!-- Tela principal do jogo. Visual: style.css (seção 6 e 7). Lógica: GameplayController. -->
 <StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.mycompany.jogo.controller.GameplayController"
-           prefWidth="1100" prefHeight="700">
-
-    <!-- FUNDO: CENÁRIO DA CAFETERIA -->
-    <ImageView fx:id="imgCenario" fitWidth="1100" fitHeight="700" preserveRatio="false"
-               styleClass="cenario-img" />
+           prefWidth="1100" prefHeight="700"
+           styleClass="tela-gameplay">
 
     <!-- TUDO POR CIMA DO FUNDO -->
     <BorderPane styleClass="transparente">

@@ -41,7 +41,6 @@ public class GameplayController {
     @FXML private Label lblSelecao;
     @FXML private ProgressBar progressTempo;
     @FXML private FlowPane paneIngredientes;
-    @FXML private ImageView imgCenario;
     @FXML private ImageView imgCliente;
     @FXML private VBox painelReceitas;
     @FXML private ListView<String> listaReceitas;
