@@ -1,5 +1,6 @@
 package com.mycompany.jogo.controller;
 
+import com.mycompany.jogo.util.Janelas;
 import com.mycompany.jogo.App;
 import com.mycompany.jogo.model.GameState;
 import com.mycompany.jogo.model.Receitas;
@@ -20,7 +21,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -112,14 +112,11 @@ public class GameplayController {
     }
 
     private void encerrarDia() {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setHeaderText(null);
-        a.setContentText("Dia " + GameState.day + " finalizado!\n"
-                + "Clientes atendidos hoje: " + GameState.atendidosHoje + "\n"
+        Janelas.avisar("Dia " + GameState.day + " finalizado!",
+                "Clientes atendidos hoje: " + GameState.atendidosHoje + "\n"
                 + "Pedidos errados ou perdidos: " + GameState.errosHoje + "\n"
                 + "Moedas ganhas hoje: " + GameState.ganhoHoje + "\n"
                 + "Moedas atuais: " + GameState.money);
-        a.showAndWait();
         Banco.registrarDia();
         GameState.proximoDia();
         Banco.salvar();
@@ -175,8 +172,16 @@ public class GameplayController {
     }
 
     private void fazerPedido() {
-        String[] nomes = receitas.keySet().toArray(new String[0]);
-        pedidoAtual = nomes[(int) (Math.random() * nomes.length)];
+        if (ultimoCliente.equals("menino")) {
+            // o menino só quer cookie: um ou dois
+            pedidoAtual = Math.random() < 0.5 ? "Cookie" : "Dois Cookies";
+        } else {
+            // os outros clientes não pedem os dois cookies
+            String[] nomes = receitas.keySet().stream()
+                    .filter(n -> !n.equals("Dois Cookies"))
+                    .toArray(String[]::new);
+            pedidoAtual = nomes[(int) (Math.random() * nomes.length)];
+        }
 
         lblPedido.setText("Eu quero: " + pedidoAtual + "!");
         lblPedido.setGraphic(Receitas.imagem(pedidoAtual, 90));
@@ -211,6 +216,7 @@ public class GameplayController {
     /** O cliente reage, vai embora e o próximo é chamado. */
     private void despedirCliente(String fala) {
         timer.stop();
+        Banco.salvar(); // salva a cada pedido, mesmo se o jogo for fechado à força
         pedidoAtual = null;
         btnPreparar.setDisable(true);
         limparBalcao();
@@ -362,7 +368,12 @@ public class GameplayController {
         if (bebidaPronta == null || pedidoAtual == null) return;
 
         if (bebidaPronta.equals(pedidoAtual)) {
-            int ganho = 15 + receitas.get(pedidoAtual).size() * 5;
+            // custo dos ingredientes na loja + lucro
+            int custo = receitas.get(pedidoAtual).entrySet().stream()
+                    .mapToInt(i -> GameState.prices.get(i.getKey()) * i.getValue())
+                    .sum();
+            int ganho = custo + 4;
+
             GameState.money += ganho;
             GameState.ganhoHoje += ganho;
             GameState.customersServed++;

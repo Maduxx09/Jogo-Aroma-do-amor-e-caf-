@@ -1,12 +1,12 @@
 package com.mycompany.jogo.controller;
 
+import com.mycompany.jogo.util.Janelas;
 import com.mycompany.jogo.App;
 import com.mycompany.jogo.model.GameState;
 import com.mycompany.jogo.util.Banco;
 import java.io.IOException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
@@ -78,10 +78,7 @@ public class UpgradesController {
     }
 
     private void mostrarAlerta(String msg) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setHeaderText(null);
-        a.setContentText(msg);
-        a.showAndWait();
+        Janelas.avisar("Loja", msg);
     }
 
     @FXML

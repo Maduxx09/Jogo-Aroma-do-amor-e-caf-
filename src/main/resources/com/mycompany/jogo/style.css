@@ -192,3 +192,48 @@
     -fx-padding: 6 20;
     -fx-cursor: hand;
 }
+
+/* ---------- 8) ALERTAS E ESCOLHA DO JOGADOR ---------- */
+.janela-cafe {
+    -fx-background-color: #fdf6e3;
+    -fx-border-color: #4a2c0a;
+    -fx-border-width: 5;
+}
+.janela-cafe .header-panel { -fx-background-color: #4a2c0a; -fx-padding: 14 18 14 18; }
+.janela-cafe .header-panel .label {
+    -fx-font-family: 'GrapeSoda';
+    -fx-font-size: 26px;
+    -fx-text-fill: #f5e9d0;
+}
+.janela-cafe .label { -fx-text-fill: #4a2c0a; -fx-font-size: 15px; }
+.janela-cafe .header-panel .graphic-container {
+    -fx-background-color: #fdf6e3;
+    -fx-background-radius: 14;
+}
+.janela-cafe .button {
+    -fx-background-color: #8b5a2b;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 22 8 22;
+    -fx-cursor: hand;
+}
+.janela-cafe .button:default { -fx-background-color: #e67e22; }
+.janela-cafe .button:hover { -fx-opacity: 0.85; }
+.janela-cafe .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #8b5a2b;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+}
+.janela-cafe .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #8b5a2b;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+.janela-cafe .list-cell { -fx-background-color: white; -fx-text-fill: #4a2c0a; -fx-padding: 8; }
+.janela-cafe .list-cell:filled:hover { -fx-background-color: #f5e9d0; }
+.janela-cafe .list-cell:filled:selected { -fx-background-color: #e67e22; -fx-text-fill: white; }

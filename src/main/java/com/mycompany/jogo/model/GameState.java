@@ -56,7 +56,7 @@ public class GameState {
         stock.put("Morango", 4);
 
         // Prices in store
-        prices.put("Café", 5);
+        prices.put("Café", 3);
         prices.put("Leite", 4);
         prices.put("Açúcar", 3);
         prices.put("Chocolate", 8);

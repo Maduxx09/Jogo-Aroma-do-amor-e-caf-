@@ -18,16 +18,17 @@ public final class Receitas {
 
     private static final Map<String, Map<String, Integer>> TODAS = new LinkedHashMap<>();
 
-    private static final Map<String, String> IMAGENS = Map.of(
-            "Matcha", "matcha.png",
-            "Chocolate Quente", "chocolate.png",
-            "Expresso", "expresso.png",
-            "Latte", "latte.png",
-            "Mocha", "mocca.png",
-            "Cappuccino", "cappuccino.png",
-            "Café Extra Açúcar", "cafe_extra.png",
-            "Latte de Morango", "morango.png",
-            "Cookie", "cookie.png");
+    private static final Map<String, String> IMAGENS = Map.ofEntries(
+            Map.entry("Matcha", "matcha.png"),
+            Map.entry("Chocolate Quente", "chocolate.png"),
+            Map.entry("Expresso", "expresso.png"),
+            Map.entry("Latte", "latte.png"),
+            Map.entry("Latte de Morango", "morango.png"),
+            Map.entry("Cappuccino", "cappuccino.png"),
+            Map.entry("Mocha", "mocca.png"),
+            Map.entry("Café Extra Açúcar", "cafe_extra.png"),
+            Map.entry("Cookie", "cookie.png"),
+            Map.entry("Dois Cookies", "cookie2.png"));
 
     static {
         add("Matcha",            "Matcha", 1, "Leite", 1);
@@ -39,6 +40,7 @@ public final class Receitas {
         add("Mocha",             "Café", 1, "Leite", 1, "Chocolate", 1);
         add("Café Extra Açúcar", "Café", 1, "Açúcar", 2);
         add("Cookie",            "Cookie", 1);
+        add("Dois Cookies",      "Cookie", 2);
     }
 
     private Receitas() { }

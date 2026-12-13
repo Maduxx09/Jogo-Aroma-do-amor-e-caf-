@@ -1,9 +1,9 @@
 package com.mycompany.jogo.controller;
 
 import com.mycompany.jogo.model.GameState;
+import com.mycompany.jogo.util.Janelas;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
@@ -47,10 +47,7 @@ public class InventarioController {
     }
 
     private void mostrarAlerta(String msg) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setHeaderText(null);
-        a.setContentText(msg);
-        a.showAndWait();
+        Janelas.avisar("Estoque", msg);
     }
 
     @FXML
