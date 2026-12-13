@@ -2,6 +2,7 @@ package com.mycompany.jogo.controller;
 
 import com.mycompany.jogo.App;
 import com.mycompany.jogo.model.GameState;
+import com.mycompany.jogo.util.Banco;
 import java.io.IOException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -67,6 +68,7 @@ public class UpgradesController {
         if (GameState.money >= custoTotal) {
             GameState.money -= custoTotal;
             GameState.addStock(nome, quantidade);
+            Banco.salvar();
             mostrarAlerta("Comprou " + quantidade + "x " + nome + " por " + custoTotal + " moedas!");
             atualizarLista();
             atualizarDinheiro();

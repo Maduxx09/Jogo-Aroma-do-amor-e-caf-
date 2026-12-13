@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
 
-<!-- Ranking (esqueleto: ainda sem dados). Lógica: RankingController. -->
+<!-- Ranking (dados do banco). Lógica: RankingController. -->
 <VBox alignment="CENTER" spacing="16.0" styleClass="tela-ranking"
       xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -18,16 +20,18 @@
 
     <Label text="Ranking" styleClass="titulo-tela, titulo-azul" />
 
-    <TableView fx:id="tabelaRanking" prefHeight="320" prefWidth="600">
+    <TableView fx:id="tabelaRanking" prefHeight="320" maxWidth="720">
         <columns>
             <TableColumn text="Pos." prefWidth="60" />
             <TableColumn text="Jogador" prefWidth="220" />
-            <TableColumn text="Moedas" prefWidth="120" />
-            <TableColumn text="Dias" prefWidth="100" />
+            <TableColumn text="Moedas" prefWidth="110" />
+            <TableColumn text="Dias" prefWidth="80" />
+            <TableColumn text="Clientes" prefWidth="110" />
+            <TableColumn text="Erros" prefWidth="100" />
         </columns>
     </TableView>
 
     <Button text="Voltar ao Menu" onAction="#voltar" prefWidth="160" styleClass="btn-acao, btn-cinza" />
 
-    <Label text="(esqueleto — dados virão do banco depois)" styleClass="texto-nota" />
+    <Label fx:id="lblAviso" styleClass="texto-nota" />
 </VBox>

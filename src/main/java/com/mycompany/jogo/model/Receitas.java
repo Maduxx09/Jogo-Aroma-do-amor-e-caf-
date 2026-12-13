@@ -1,5 +1,8 @@
 package com.mycompany.jogo.model;
 
+import com.mycompany.jogo.App;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -15,14 +18,27 @@ public final class Receitas {
 
     private static final Map<String, Map<String, Integer>> TODAS = new LinkedHashMap<>();
 
+    private static final Map<String, String> IMAGENS = Map.of(
+            "Matcha", "matcha.png",
+            "Chocolate Quente", "chocolate.png",
+            "Expresso", "expresso.png",
+            "Latte", "latte.png",
+            "Mocha", "mocca.png",
+            "Cappuccino", "cappuccino.png",
+            "Café Extra Açúcar", "cafe_extra.png",
+            "Latte de Morango", "morango.png",
+            "Cookie", "cookie.png");
+
     static {
-        add("Expresso",        "Café", 1);
-        add("Café com Leite",  "Café", 1, "Leite", 1);
-        add("Café Doce",       "Café", 1, "Açúcar", 1);
-        add("Cappuccino",      "Café", 1, "Leite", 1, "Chantilly", 1);
-        add("Mocha",           "Café", 1, "Leite", 1, "Chocolate", 1);
-        add("Café Canela",     "Café", 1, "Canela", 1);
-        add("Latte Especial",  "Café", 1, "Leite", 2, "Açúcar", 1);
+        add("Matcha",            "Matcha", 1, "Leite", 1);
+        add("Chocolate Quente",  "Chocolate", 1, "Leite", 1);
+        add("Expresso",          "Café", 1);
+        add("Latte",             "Café", 1, "Leite", 2);
+        add("Latte de Morango",  "Leite", 2, "Morango", 1);
+        add("Cappuccino",        "Café", 1, "Leite", 1, "Chantilly", 1);
+        add("Mocha",             "Café", 1, "Leite", 1, "Chocolate", 1);
+        add("Café Extra Açúcar", "Café", 1, "Açúcar", 2);
+        add("Cookie",            "Cookie", 1);
     }
 
     private Receitas() { }
@@ -38,6 +54,18 @@ public final class Receitas {
     /** Todas as receitas, na ordem em que foram cadastradas (somente leitura). */
     public static Map<String, Map<String, Integer>> todas() {
         return Collections.unmodifiableMap(TODAS);
+    }
+
+    /** Imagem da bebida, ou null se ela ainda não tiver uma. */
+    public static ImageView imagem(String nome, double tamanho) {
+        String arquivo = IMAGENS.get(nome);
+        if (arquivo == null) return null;
+        ImageView img = new ImageView(
+                new Image(App.class.getResource("bebidas/" + arquivo).toExternalForm()));
+        img.setFitWidth(tamanho);
+        img.setPreserveRatio(true);
+        img.setSmooth(false); // mantém o pixel art nítido
+        return img;
     }
 
     /** Texto pronto para mostrar na tela, ex.: "Café x1  •  Leite x1". */

@@ -3,6 +3,8 @@ module com.mycompany.jogo {
     requires javafx.fxml;
     requires java.sql;
 
+    // o resto continua igual
+
     opens com.mycompany.jogo to javafx.fxml;
     opens com.mycompany.jogo.controller to javafx.fxml;
     opens com.mycompany.jogo.model to javafx.base, javafx.fxml;

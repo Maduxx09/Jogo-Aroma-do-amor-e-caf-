@@ -15,6 +15,12 @@ public class GameState {
     public static int customersServed = 0;
     public static int failedOrders = 0;
 
+    public static final int DURACAO_DIA = 120; // segundos
+    public static int tempoDia = DURACAO_DIA;
+    public static int atendidosHoje = 0;
+    public static int ganhoHoje = 0;
+    public static int errosHoje = 0;
+
     public static final Map<String, Integer> stock = new LinkedHashMap<>();
     public static final Map<String, Integer> prices = new LinkedHashMap<>();
 
@@ -22,6 +28,22 @@ public class GameState {
     public static final Map<String, Integer> currentSelection = new LinkedHashMap<>();
 
     static {
+        reiniciar();
+    }
+
+    /** Volta tudo ao começo (jogador novo). */
+    public static void reiniciar() {
+        money = 150;
+        day = 1;
+        customersServed = 0;
+        failedOrders = 0;
+        tempoDia = DURACAO_DIA;
+        atendidosHoje = 0;
+        ganhoHoje = 0;
+        errosHoje = 0;
+        currentSelection.clear();
+        stock.clear();
+
         // Initial stock
         stock.put("Café", 10);
         stock.put("Leite", 6);
@@ -29,6 +51,9 @@ public class GameState {
         stock.put("Chocolate", 4);
         stock.put("Chantilly", 3);
         stock.put("Canela", 5);
+        stock.put("Matcha", 4);
+        stock.put("Cookie", 4);
+        stock.put("Morango", 4);
 
         // Prices in store
         prices.put("Café", 5);
@@ -37,6 +62,17 @@ public class GameState {
         prices.put("Chocolate", 8);
         prices.put("Chantilly", 7);
         prices.put("Canela", 4);
+        prices.put("Matcha", 8);
+        prices.put("Cookie", 6);
+        prices.put("Morango", 7);
+    }
+
+    public static void proximoDia() {
+        day++;
+        tempoDia = DURACAO_DIA;
+        atendidosHoje = 0;
+        ganhoHoje = 0;
+        errosHoje = 0;
     }
 
     public static void resetSelection() {

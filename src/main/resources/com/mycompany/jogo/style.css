@@ -91,13 +91,7 @@
 .btn-amarelo   { -fx-background-color: #F1C40F; -fx-text-fill: black; }
 
 /* ---------- 6) GAMEPLAY ---------- */
-.tela-gameplay {
-    -fx-background-color: #2C3E50;
-    -fx-background-image: url('cenario_cafeteria.png');
-    -fx-background-size: cover;
-    -fx-background-position: center center;
-    -fx-background-repeat: no-repeat;
-}
+.tela-gameplay { -fx-background-color: #24150c; }
 
 .status-bar {
     -fx-background-color: #4A2C0A;
@@ -115,6 +109,17 @@
 
 .centro-gameplay  { -fx-padding: 20; }
 .legenda-cliente  { -fx-font-size: 13px; -fx-text-fill: white; -fx-font-weight: bold; }
+
+.cliente-destaque { -fx-effect: dropshadow(gaussian, #2ecc71, 30, 0.6, 0, 0); }
+.balcao { -fx-cursor: hand; }
+.balao {
+    -fx-background-color: #fdf6e3;
+    -fx-background-radius: 18;
+    -fx-border-color: #4a2c0a;
+    -fx-border-width: 3;
+    -fx-border-radius: 18;
+    -fx-padding: 12;
+}
 
 .painel-pedido {
     -fx-background-color: rgba(253, 246, 227, 0.92);

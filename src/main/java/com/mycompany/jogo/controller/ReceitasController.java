@@ -27,6 +27,7 @@ public class ReceitasController {
         listaReceitas.getSelectionModel().selectedItemProperty().addListener((obs, old, novo) -> {
             if (novo != null) {
                 lblDetalhe.setText(novo + ":\n" + Receitas.descricao(novo));
+                lblDetalhe.setGraphic(Receitas.imagem(novo, 100));
             }
         });
     }
