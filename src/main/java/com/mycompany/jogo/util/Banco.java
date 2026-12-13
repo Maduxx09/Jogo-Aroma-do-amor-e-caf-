@@ -8,7 +8,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tudo que o jogo lê e grava no PostgreSQL. */
 public class Banco {
 
     private static int jogadorId = 0; // 0 = jogando sem banco

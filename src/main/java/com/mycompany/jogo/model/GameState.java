@@ -3,12 +3,7 @@ package com.mycompany.jogo.model;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * "Memória" do jogo: guarda dinheiro, dia, estoque, preços da loja e a seleção
- * atual do pedido. Tudo é static, então qualquer tela acessa o mesmo estado.
- * (Ainda não salva em banco: ao fechar o jogo, volta ao início.)
- * LinkedHashMap mantém os ingredientes sempre na mesma ordem na tela.
- */
+
 public class GameState {
     public static int money = 150;
     public static int day = 1;
