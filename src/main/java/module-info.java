@@ -4,6 +4,7 @@ module com.mycompany.jogo {
     requires java.sql;
 
     // o resto continua igual
+    // o resto continua igual
 
     opens com.mycompany.jogo to javafx.fxml;
     opens com.mycompany.jogo.controller to javafx.fxml;

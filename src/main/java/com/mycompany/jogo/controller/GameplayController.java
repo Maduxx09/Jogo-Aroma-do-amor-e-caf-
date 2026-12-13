@@ -172,7 +172,7 @@ public class GameplayController {
     }
 
     private void fazerPedido() {
-        if (ultimoCliente.equals("menino")) {
+        if (ultimoCliente.equals("crianca")) {
             // o menino só quer cookie: um ou dois
             pedidoAtual = Math.random() < 0.5 ? "Cookie" : "Dois Cookies";
         } else {
