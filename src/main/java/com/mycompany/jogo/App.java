@@ -8,7 +8,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
-import static javafx.application.Application.launch;
 
 public class App extends Application {
 
@@ -30,6 +29,14 @@ public class App extends Application {
         stage.setMinWidth(800);
         stage.setMinHeight(500);
         stage.show();
+
+        com.mycompany.jogo.util.Musica.tocar(); // <- a música começa aqui
+    }
+
+    /** Chamado ao fechar o jogo. */
+    @Override
+    public void stop() {
+        com.mycompany.jogo.util.Banco.salvar();
     }
 
     public static void setRoot(String fxml) throws IOException {

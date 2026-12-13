@@ -2,9 +2,8 @@ module com.mycompany.jogo {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
-
-    // o resto continua igual
-    // o resto continua igual
+    requires javafx.media;
+    requires org.postgresql.jdbc;
 
     opens com.mycompany.jogo to javafx.fxml;
     opens com.mycompany.jogo.controller to javafx.fxml;

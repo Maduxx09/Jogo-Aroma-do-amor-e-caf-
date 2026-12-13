@@ -49,10 +49,28 @@
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat;
 }
-.tela-loja      { -fx-background-color: #2C3E50; }
+.tela-loja     {
+    -fx-background-color: #2C3E50;   /* aparece se a imagem falhar */
+    -fx-background-image: url('fundo_desfocado.png'), url('sombra_menu.png');
+    -fx-background-size: cover, 100% 100%;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
 .tela-marrom    { -fx-background-color: #3E2723; }   /* inventário e receitas */
-.tela-ranking   { -fx-background-color: #1A252F; }
-.tela-creditos  { -fx-background-color: #17202A; }
+.tela-ranking   {
+    -fx-background-color: #2C3E50;   /* aparece se a imagem falhar */
+    -fx-background-image: url('fundo_desfocado.png'), url('sombra_menu.png');
+    -fx-background-size: cover, 100% 100%;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+.tela-creditos  {
+    -fx-background-color: #2C3E50;   /* aparece se a imagem falhar */
+    -fx-background-image: url('fundo_desfocado.png'), url('sombra_menu.png');
+    -fx-background-size: cover, 100% 100%;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
 .transparente   { -fx-background-color: transparent; }
 
 /* ---------- 4) TÍTULOS E TEXTOS ---------- */
